@@ -1,0 +1,10 @@
+
+{
+  "name": "JP Digital AI",
+  "short_name": "JP Digital AI",
+  "description": "Professional websites, e-commerce and practical AI-powered business solutions.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827"
+}
