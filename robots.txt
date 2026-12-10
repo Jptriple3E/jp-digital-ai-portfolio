@@ -11,4 +11,4 @@ Allow: /
 User-agent: GPTBot
 Disallow: /
 
-Sitemap: https://YOUR-VERCEL-DOMAIN.vercel.app/sitemap.xml
+Sitemap:https://jp-digital-ai-portfolio.vercel.app/#projects sitemap.xml
