@@ -1,0 +1,683 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>JP Digital AI | Professional Website Design & AI Solutions in Nigeria</title>
+
+  <meta name="description" content="JP Digital AI is a digital solutions studio in Delta State, Nigeria, building professional business websites, e-commerce stores, hospitality websites and practical AI-powered solutions.">
+  <meta name="keywords" content="website designer Nigeria, website design Delta State, business website development Nigeria, ecommerce website developer, hotel website design, real estate website design, AI business solutions">
+  <meta name="author" content="Emmanuel Eboh">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#101827">
+
+  <!-- Replace this URL with your actual Vercel website address -->
+  <link rel="canonical" href="https://YOUR-VERCEL-DOMAIN.vercel.app/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JP Digital AI | Websites That Help Businesses Grow">
+  <meta property="og:description" content="Professional websites, e-commerce solutions and practical AI tools for modern businesses. Based in Delta State, Nigeria.">
+  <meta property="og:url" content="https://YOUR-VERCEL-DOMAIN.vercel.app/">
+  <meta property="og:site_name" content="JP Digital AI">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JP Digital AI | Professional Website Design">
+  <meta name="twitter:description" content="Business websites, online stores and practical AI-powered digital solutions.">
+
+  <link rel="icon" href="favicon.ico">
+  <link rel="manifest" href="site.webmanifest">
+
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #111c2e;
+      --surface-light: #17243a;
+      --text: #f5f7fb;
+      --muted: #aab6c8;
+      --accent: #55a6ff;
+      --accent-light: #8bc5ff;
+      --line: rgba(255,255,255,.1);
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11,18,32,.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -.5px;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: .92rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: white; }
+
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 19px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #071323;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .button:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: white;
+      border: 1px solid var(--line);
+    }
+
+    .hero {
+      padding: 100px 0 90px;
+      background:
+        radial-gradient(ellipse at 80% 15%, rgba(55,132,220,.2), transparent 38%),
+        var(--bg);
+    }
+
+    .eyebrow {
+      color: var(--accent-light);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 850px;
+      margin: 18px 0;
+      font-size: clamp(2.5rem, 7vw, 4.8rem);
+      line-height: 1.08;
+      letter-spacing: -2px;
+    }
+
+    h1 span { color: var(--accent-light); }
+
+    .hero p {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.12rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 30px;
+    }
+
+    section { padding: 78px 0; }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+      margin: 8px 0 12px;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      line-height: 1.2;
+    }
+
+    .section-heading p,
+    .muted { color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      padding: 26px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 14px;
+    }
+
+    .card h3 { margin: 8px 0; }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .card .tag {
+      display: inline-block;
+      color: var(--accent-light);
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .projects { background: #0e1828; }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    .project-card .project-link {
+      margin-top: 20px;
+      color: var(--accent-light);
+      font-weight: 700;
+    }
+
+    .project-card .project-link:hover { text-decoration: underline; }
+
+    .process-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .step {
+      padding: 22px;
+      border-top: 2px solid var(--accent);
+      background: var(--surface);
+      border-radius: 8px;
+    }
+
+    .step strong {
+      color: var(--accent-light);
+      font-size: .85rem;
+    }
+
+    .about-panel {
+      padding: 36px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(135deg, #14233a, #101827);
+    }
+
+    .about-panel p { color: var(--muted); }
+
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    details {
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    details p { color: var(--muted); }
+
+    .contact {
+      background: linear-gradient(135deg, #14243b, #0b1220);
+    }
+
+    .contact-box {
+      max-width: 760px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .contact-box p { color: var(--muted); }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 25px;
+    }
+
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .process-list { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { gap: 12px; }
+    }
+
+    @media (max-width: 600px) {
+      nav { align-items: flex-start; padding: 18px 0; flex-direction: column; }
+      .nav-links { flex-wrap: wrap; font-size: .85rem; }
+      .grid, .process-list { grid-template-columns: 1fr; }
+      .hero { padding: 70px 0; }
+      section { padding: 58px 0; }
+      .about-panel { padding: 24px; }
+      h1 { letter-spacing: -1px; }
+    }
+  </style>
+
+  <!-- Business and website information for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://YOUR-VERCEL-DOMAIN.vercel.app/#business",
+        "name": "JP Digital AI",
+        "url": "https://YOUR-VERCEL-DOMAIN.vercel.app/",
+        "description": "JP Digital AI is a digital solutions studio based in Delta State, Nigeria, providing professional website design, e-commerce development and practical AI-powered business solutions.",
+        "email": "jpdigitalai@gmail.com",
+        "telephone": "+2349030123407",
+        "founder": {
+          "@type": "Person",
+          "name": "Emmanuel Eboh"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressRegion": "Delta State",
+          "addressCountry": "NG"
+        },
+        "areaServed": [
+          { "@type": "Country", "name": "Nigeria" },
+          { "@type": "Continent", "name": "Africa" }
+        ],
+        "knowsAbout": [
+          "Website design",
+          "E-commerce website development",
+          "Business website development",
+          "Hospitality website design",
+          "Real estate website design",
+          "AI-powered business tools"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+2349030123407",
+          "contactType": "sales",
+          "email": "jpdigitalai@gmail.com",
+          "availableLanguage": ["English"]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://YOUR-VERCEL-DOMAIN.vercel.app/#website",
+        "url": "https://YOUR-VERCEL-DOMAIN.vercel.app/",
+        "name": "JP Digital AI",
+        "publisher": {
+          "@id": "https://YOUR-VERCEL-DOMAIN.vercel.app/#business"
+        },
+        "inLanguage": "en"
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <a class="logo" href="#home">JP Digital <span>AI</span></a>
+
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQs</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="eyebrow">Digital solutions for modern businesses</div>
+
+        <h1>Build a stronger online presence. <span>Grow with confidence.</span></h1>
+
+        <p>
+          JP Digital AI designs professional websites, online stores and practical
+          AI-powered solutions that help businesses present themselves clearly,
+          reach customers and receive enquiries online.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button" href="https://wa.me/2349030123407" target="_blank" rel="noopener">
+            Discuss your project
+          </a>
+          <a class="button secondary" href="#projects">View our projects</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">What we do</div>
+          <h2>Digital services built around your business</h2>
+          <p>
+            From a professional first website to a complete online store,
+            we help businesses create useful digital experiences.
+          </p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <span class="tag">01 · Websites</span>
+            <h3>Business Website Design</h3>
+            <p>
+              Professional, mobile-friendly websites that explain your services,
+              build trust and make it easier for customers to contact you.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="tag">02 · E-commerce</span>
+            <h3>Online Stores</h3>
+            <p>
+              Product-focused online stores with clear product information
+              and practical ordering or checkout options.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="tag">03 · Hospitality</span>
+            <h3>Hotel and Property Websites</h3>
+            <p>
+              Websites for hotels, apartments and property businesses,
+              with space to present rooms, properties and enquiries.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="tag">04 · AI solutions</span>
+            <h3>AI-Powered Business Tools</h3>
+            <p>
+              Practical AI experiences designed to help businesses handle
+              common questions and improve customer communication.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="tag">05 · Improvements</span>
+            <h3>Website Updates</h3>
+            <p>
+              Improve an existing website's layout, mobile experience,
+              content structure and basic search visibility.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="tag">06 · Visibility</span>
+            <h3>Website SEO Foundations</h3>
+            <p>
+              Clear page titles, descriptions, structured information
+              and crawlable pages that give search engines useful context.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Selected work</div>
+          <h2>Projects from our digital portfolio</h2>
+          <p>
+            Explore examples of website and online business experiences
+            developed by JP Digital AI.
+          </p>
+        </div>
+
+        <div class="grid">
+          <article class="card project-card">
+            <span class="tag">E-commerce</span>
+            <h3>Kenny Signature Store</h3>
+            <p>
+              An online store concept for a premium menswear business,
+              with product presentation and WhatsApp-assisted ordering.
+            </p>
+            <a class="project-link"
+               href="https://kenny-signature-store.vercel.app/"
+               target="_blank" rel="noopener">
+              Visit project →
+            </a>
+          </article>
+
+          <article class="card project-card">
+            <span class="tag">Real estate</span>
+            <h3>Reno Apartments Abuja</h3>
+            <p>
+              A property website presenting serviced apartment information
+              and a visual gallery for prospective guests.
+            </p>
+            <a class="project-link"
+               href="https://reno-apartments-abuja-website1.vercel.app/gallery.html"
+               target="_blank" rel="noopener">
+              View gallery →
+            </a>
+          </article>
+
+          <article class="card project-card">
+            <span class="tag">Hospitality</span>
+            <h3>Tozhak Hotel Website</h3>
+            <p>
+              A hotel website project designed to give visitors a dedicated
+              online place to explore the hospitality business.
+            </p>
+            <a class="project-link"
+               href="https://tozak-hotel-website-2.vercel.app/"
+               target="_blank" rel="noopener">
+              Visit project →
+            </a>
+          </article>
+
+          <article class="card project-card">
+            <span class="tag">AI solution</span>
+            <h3>JP AI Receptionist</h3>
+            <p>
+              An AI receptionist demonstration built to answer visitor
+              questions and support business enquiries.
+            </p>
+            <a class="project-link"
+               href="https://jp-ai-receptionist1.vercel.app/"
+               target="_blank" rel="noopener">
+              Try the demo →
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">How we work</div>
+          <h2>A straightforward process</h2>
+          <p>
+            We keep the process clear so you understand what is being built
+            and what is needed at each stage.
+          </p>
+        </div>
+
+        <div class="process-list">
+          <div class="step">
+            <strong>STEP 01</strong>
+            <h3>Understand</h3>
+            <p class="muted">We learn about your business, customers and goals.</p>
+          </div>
+          <div class="step">
+            <strong>STEP 02</strong>
+            <h3>Plan</h3>
+            <p class="muted">We organise the pages, content and features needed.</p>
+          </div>
+          <div class="step">
+            <strong>STEP 03</strong>
+            <h3>Build</h3>
+            <p class="muted">We create and test the website across screen sizes.</p>
+          </div>
+          <div class="step">
+            <strong>STEP 04</strong>
+            <h3>Launch</h3>
+            <p class="muted">We publish the website and help you take the next steps.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="about-panel">
+          <div class="eyebrow">About JP Digital AI</div>
+          <h2>Practical AI tools and digital solutions for modern businesses.</h2>
+          <p>
+            JP Digital AI is a digital solutions studio based in Delta State,
+            Nigeria, founded by Emmanuel Eboh. The studio focuses on professional
+            website design, e-commerce development, hospitality and property
+            websites, and practical AI-powered business solutions.
+          </p>
+          <p>
+            We work to make digital tools easier for businesses to understand
+            and use, whether they are building their first website or improving
+            an existing online presence.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Frequently asked questions</div>
+          <h2>Questions about our services</h2>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>Where is JP Digital AI based?</summary>
+            <p>JP Digital AI is based in Delta State, Nigeria, and can discuss projects with businesses in other locations.</p>
+          </details>
+
+          <details>
+            <summary>Can you build a website for a small business?</summary>
+            <p>Yes. We build websites for small businesses, service providers, online stores and other business types.</p>
+          </details>
+
+          <details>
+            <summary>Can customers contact a business through its website?</summary>
+            <p>Yes. A website can include contact links and enquiry options suited to the business, such as WhatsApp contact.</p>
+          </details>
+
+          <details>
+            <summary>Do you build online stores?</summary>
+            <p>Yes. JP Digital AI develops online store experiences for businesses that want to present products and receive orders online.</p>
+          </details>
+
+          <details>
+            <summary>Will my website automatically appear at the top of Google?</summary>
+            <p>No website developer can guarantee a particular Google ranking. We can build sound SEO foundations, but search visibility depends on many factors and takes time.</p>
+          </details>
+
+          <details>
+            <summary>How can I discuss a project?</summary>
+            <p>Send a message through WhatsApp or email. Share what your business does and what you want your website to achieve.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div class="eyebrow">Let's build something useful</div>
+          <h2>Have a business idea or website project?</h2>
+          <p>
+            Tell us about your business and what you want to achieve.
+            Let's discuss a practical digital solution.
+          </p>
+
+          <div class="contact-links">
+            <a class="button" href="https://wa.me/2349030123407" target="_blank" rel="noopener">
+              Chat on WhatsApp
+            </a>
+            <a class="button secondary" href="mailto:jpdigitalai@gmail.com">
+              Send an email
+            </a>
+          </div>
+
+          <p>
+            Email: <a href="mailto:jpdigitalai@gmail.com">jpdigitalai@gmail.com</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 JP Digital AI. All rights reserved.</span>
+      <span>Delta State, Nigeria · Practical digital solutions</span>
+    </div>
+  </footer>
+</body>
+</html>
